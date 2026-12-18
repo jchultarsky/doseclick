@@ -1,5 +1,10 @@
 # DoseClick
 
+[![Status: P4 bench prototype](https://img.shields.io/badge/status-P4%20bench%20prototype-b45309)](#bench-test-and-reset)
+[![License: MIT or Apache 2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-245579)](#license)
+[![Sliced for Prusa MINI+](https://img.shields.io/badge/sliced%20for-Prusa%20MINI%2B-d15416)](#print-the-full-assembly)
+[![Material: PLA](https://img.shields.io/badge/material-PLA-087f72)](#print-one-channel-first)
+
 **“Did I already take today’s pills?”**
 
 The phone rings halfway through breakfast. You come back to the kitchen, look at the pill organizer and try to remember where you left off. DoseClick started with a smaller question a mechanical device can actually answer. **Has today’s compartment been opened?**
