@@ -1,11 +1,21 @@
-# DoseClick · P4
+# DoseClick
 
-**Seven downward push buttons, seven hinged floors and a removable drawer.** This tabletop prototype explores how to separate a week's worth of daily contents and make an opened compartment visible. Press a key to release its floor. The key springs back while the floor stays down under gravity. Reset it manually from the rear.
+**“Did I already take today’s pills?”**
+
+The phone rings halfway through breakfast. You come back to the kitchen, look at the pill organizer and try to remember where you left off. DoseClick started with a smaller question a mechanical device can actually answer. **Has today’s compartment been opened?**
+
+DoseClick is an open-source, 3D-printable prototype for a seven-day pill dispenser. The goal is to make each day’s routine easier to follow and give you a visible cue when you come back after an interruption.
+
+Imagine it’s Wednesday. Press **WED** and a little door swings down, releasing the compartment’s contents into a pull-out tray. The button springs back, but the door stays open. Press Wednesday again and there’s no second portion waiting behind it. Reset the door by hand when you refill.
 
 ![DoseClick showing rounded gold keys, navy hopper, teal side panels, broad feet and an ivory pull-out drawer](renders/DoseClick.png)
 
 > [!WARNING]
-> **For bench tests with inert pieces only. Do not use for medication.** This revision has been modeled and sliced, but has not been physically printed or tested. A button press, sound or open floor cannot establish that the contents dropped or were taken. There is no day lockout, tray sensor, positive open lock or child-resistant closure. Keep small parts away from children. Medicine contact, hygiene and storage conditions have not been evaluated.
+> **P4 is a bench prototype. Use inert test pieces only. Do not use it for medication.** An open door shows that the compartment was opened. It cannot confirm that every piece fell through or that someone took a dose. P4 has been modeled and sliced, but has not been physically tested. There is no day lockout, tray sensor, positive open lock or child-resistant closure. Medication contact, hygiene and storage conditions have not been evaluated. Keep small parts away from children.
+
+## Build one day first
+
+The most interesting part fits on a single print bed. A thin PLA spring, a latch and gravity do the work without electronics or metal hardware. [Print one working channel](#print-one-channel-first) in about three hours with 77 g of PLA. Try it with a dummy bead. Does the button feel right? Can you tell at a glance that the door opened? Those are the questions this prototype is here to test.
 
 [Try one key](#print-one-channel-first) · [Print all parts](#print-the-full-assembly) · [Assemble](#assembly) · [Test and reset](#bench-test-and-reset) · [CAD and checks](#cad-and-checks)
 
