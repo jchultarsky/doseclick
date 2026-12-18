@@ -1,0 +1,1 @@
+Keep parts inside the Prusa MINI+ 180 mm cube with bed margins. Rebuild and slice both plates after geometry changes. Use inert test pieces only. Keep the live SolidCraft design in sync with the STEP export.
