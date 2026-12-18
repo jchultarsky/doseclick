@@ -1,144 +1,116 @@
-# DoseClick
+# DoseClick · P4
 
-**A seven-day, push-button pill dispenser prototype for the workbench.** Each weekday has a separate pocket and a sliding floor. Press a button to drop that pocket’s contents into the removable tray. The recessed button gives a visible cue that the slider has moved.
+**Seven downward push buttons, seven hinged floors and a removable drawer.** This tabletop prototype explores how to separate a week's worth of daily contents and make an opened compartment visible. Press a key to release its floor. The key springs back while the floor stays down under gravity. Reset it manually from the rear.
 
-![DoseClick in navy, teal, gold and ivory with Wednesday pushed in and the tray seated](renders/DoseClick.png)
+![DoseClick showing rounded gold keys, navy hopper, teal side panels, broad feet and an ivory pull-out drawer](renders/DoseClick.png)
 
 > [!WARNING]
-> **Test with inert dummy pieces only. Do not use this prototype to store or dispense medication.** The mechanism has been checked in CAD and sliced, but has not been printed or physically tested. A pressed button cannot confirm delivery or ingestion. A partial press can release some pieces, and a second press on another day can mix compartments. There is no day lockout, positive latch, tray sensor or child-resistant closure. Keep small test pieces away from children.
+> **For bench tests with inert pieces only. Do not use for medication.** This revision has been modeled and sliced, but has not been physically printed or tested. A button press, sound or open floor cannot establish that the contents dropped or were taken. There is no day lockout, tray sensor, positive open lock or child-resistant closure. Keep small parts away from children. Medicine contact, hygiene and storage conditions have not been evaluated.
 
-[Print](#printing-with-pla) · [Assemble](#assembly) · [Test](#bench-test) · [Explore the CAD](#cad-and-development) · [License](#license)
+[Try one key](#print-one-channel-first) · [Print all parts](#print-the-full-assembly) · [Assemble](#assembly) · [Test and reset](#bench-test-and-reset) · [CAD and checks](#cad-and-checks)
 
-## Larger pockets and removable drawer
+## How the press works
 
-**P2 is a matched set.** Reprint the full mechanism if upgrading from the original prototype. The housing, sliders, lid, guide, legs and drawer have changed. The assembled footprint is 172 × 157 mm with all buttons forward. Leave extra space in front to remove the drawer.
+![Side section showing the gold key bending, latch releasing, floor opening under gravity and rear lever resetting the floor](renders/operation.gif)
 
-Each of the seven pockets has a 15 × 38 mm opening with 2 mm corner radii and 34 mm of clear depth beneath the lid plugs. That gives about **19.3 mL per day**, up from roughly 7.8 mL. The design target is 7–10 pieces per pocket. Ten 10 mm diameter, 5 mm thick dummy discs fit in a planned arrangement of three stacks of 4, 3 and 3. The STEP fit check placed 70 such discs across all seven closed pockets without overlap. Loose pieces may settle differently or fail to discharge together. Long or irregular shapes can bridge the 15 mm width. Test the actual range of shapes with inert replicas.
+A rounded pad bends a 1.6 mm printed PLA spring. Its short nose moves away from the front edge of the floor. The floor pivots about the printed axle and can strike the rear crossbar at 89°. The release and impact are intended to produce a tactile break and a click. The floor can settle back a few degrees. The force, sound and return action need a physical test. The [section image](renders/section.png) and GIF illustrate the geometry. Motion and bead timing are approximate.
 
-## How it works
+- **No slider travel at the front.** The keys sit inside the outline of the feet. Estimated travel at the pad center is 1.8 mm to release and 3.7 mm to the molded stop. Press down gently at the center. Never force the stop.
+- **Capacity** — Each opening measures 15 × 38 mm with about 34 mm of usable depth, roughly 19.3 mL. The STEP check fit ten 10 mm diameter × 5 mm dummy discs per compartment in three stacks of 4, 3 and 3. Loose pieces can bridge the 15 mm width or bounce out. Verify mixed shapes separately.
+- **All moving parts print in PLA.** No metal springs, elastic bands, screws or purchased axle are required. Use a PLA-compatible adhesive for fixed interfaces after dry fitting.
+- **New mechanism** — P4 replaces the P2 sliding gates. Use the complete matching set. The assembled body measures approximately 213 × 150 × 130 mm. Leave at least 120 mm in front for drawer removal and room behind for the reset levers.
 
-The solid portion of each slider supports the contents of one pocket. Pushing the slider about 42 mm brings its window into alignment with the guide opening. Gravity does the rest. Pulling the button forward closes the floor again. There is no spring return or click detent on the buttons in this revision.
+## Print one channel first
 
-![Animated side section showing a gold sliding floor uncovering an outlet, a red test bead falling, and the tray moving forward](renders/operation.gif)
+[Single-key 3MF](print/test.3mf) · [Single-key STL](exports/plate-test.stl) · 154.5 × 170 mm · 77.1 g · about 3 h 03 min
 
-The section follows one channel through the printed meshes. Bead motion and timing are illustrative. The [still section](renders/section.png) shows the open position.
+This optional eight-piece jig reproduces the center channel. It is separate from the five production plates and does not include the full-width feet or drawer. **Secure the sample to a bench before pressing.** It cannot establish stability for the full device.
 
-## Printing with PLA
+1. Place the two short sides with ledges inward, 27 mm apart between their inner faces. Dry-fit the shortened front keybed and rear stop on the matching ledges. The front keybed has one socket and a raised front rib.
+2. Seat the printed key with its rounded pad forward and thin leaf behind it. Slip the short pin through the hopper ears and the floor. The short diagonal tail goes behind the hopper and points down when the floor is closed.
+3. Set the hopper on the sides with the door hanging open. Secure fixed faces, keeping moving parts clear. Test the [reset sequence](#bench-test-and-reset) empty. Use a catch mat below the opening.
+4. Try at least 50 unloaded press/reset cycles before printing the complete device. Look for whitening, cracks, a permanent bend, dragging hinges or a key that fails to spring back. Stop if any occur. Check that the latch carries the closed floor without slipping. Save the jig for future tests.
 
-Start with ordinary PLA and a 0.4 mm nozzle. One spool is enough. For the pictured finish, print four separate jobs with one filament loaded at a time. All 13 pieces fit across the chosen set of plates on a [Prusa MINI+](https://www.prusa3d.com/en/product/original-prusa-mini/) with a 180 × 180 × 180 mm build volume.
+## Print the full assembly
 
-**Choose one print plan.** The assembled STEP and SolidCraft files are for inspection. Print the STL plates at 100% scale.
+![Five layouts for the frame, side walls, lid and tray, seven keys and seven hinged floors](renders/plates.png)
 
-### Four colors on a single nozzle
+Use a [Prusa MINI+](https://www.prusa3d.com/en/product/original-prusa-mini/) or another printer that can accommodate these layouts. Start with **0.4 mm nozzle, 0.20 mm layers, PLA, 100% scale, grid infill, three solid layers at the top and bottom**. Print each plate once, using either its 3MF or its STL. The individual meshes in [exports](exports/) are spares. Files beginning with `jig-` belong only to the sample.
 
-![Four top views of the print beds showing three navy parts, one teal hopper, seven gold buttons and two ivory parts](renders/plates.png)
+| Job | Printable files | Parts | Footprint (mm) | Perimeters / infill | PLA | Time |
+|---|---|---|---|---|---:|---:|
+| 1 · Navy | [3MF](print/navy.3mf) · [STL](exports/plate-navy.stl) | Hopper, two feet, keybed, backstop, axle | 172 × 172 | 2 / 8% | 122.2 g | 4 h 45 |
+| 2 · Teal | [3MF](print/teal.3mf) · [STL](exports/plate-teal.stl) | Left and right sides | 172 × 134 | 3 / 10% | 52.0 g | 1 h 50 |
+| 3 · Ivory | [3MF](print/ivory.3mf) · [STL](exports/plate-ivory.stl) | Lid and tray | 165 × 170 | 2 / 8% | 63.5 g | 2 h 11 |
+| 4 · Gold | [3MF](print/keys.3mf) · [STL](exports/plate-keys.stl) | Seven keys | 153 × 105 | 3 / 10% | 46.8 g | 1 h 59 |
+| 5 · Gold | [3MF](print/doors.3mf) · [STL](exports/plate-doors.stl) | Seven hinged floors | 160.5 × 75.3 | 3 / 10% | 37.9 g | 1 h 30 |
+| Optional jig | [3MF](print/test.3mf) · [STL](exports/plate-test.stl) | One test channel | 154.5 × 170 | 3 / 10% | 77.1 g | 3 h 03 |
 
-| Job | Download | Parts | Footprint |
-|---|---|---|---|
-| 1 | [Navy PLA](exports/plate-navy.stl) | Guide and two legs | 172 × 166 mm |
-| 2 | [Teal PLA](exports/plate-teal.stl) | Seven-pocket hopper | 165 × 48 mm |
-| 3 | [Gold PLA](exports/plate-gold.stl) | Seven identical push buttons | 163.8 × 107 mm |
-| 4 | [Ivory PLA](exports/plate-ivory.stl) | Lid and catch tray | 165 × 170 mm |
+**Five production plates total about 322.4 g and 12 h 15 min.** The estimated saving is 36.9 g (10.3%) relative to the 359.3 g full-frame P4 draft before geometry and profile changes. The jig, purges, failures and reprints are extra. Estimates come from PrusaSlicer with Original Prusa MINI & MINI+ Input Shaper, 0.20mm SPEED @MINIIS 0.4 and Generic PLA @MINIIS. Actual results depend on your equipment.
 
-1. Load the first color. Open one plate in PrusaSlicer and preserve its orientation and spacing. The disconnected shells print as separate pieces.
-2. Slice and preview the first layer. Check for a clear bed perimeter and gaps between parts. Print the whole plate in one color.
-3. Let the sheet cool and remove the parts. Use **Filament → Unload filament** followed by **Load filament** on the [MINI+ LCD](https://help.prusa3d.com/article/lcd-menu-mini-mini_207531). Follow the prompts until the previous color has cleared.
-4. Repeat with the next plate. All color changes happen **between jobs**. No layer pauses, multi-material unit or second nozzle are needed.
+### Single nozzle and plate settings
 
-To emphasize the recessed weekdays on a single-color build, add contrasting paint to the outside lettering after printing. Keep it off sliding surfaces. Preserve the text and button positions as cues even when using distinct colors.
-
-### One spool, three jobs
-
-| Download | Contents | Footprint |
-|---|---|---|
-| [Plate 1](exports/plate-1.stl) | Guide and both handed legs | 172 × 166 mm |
-| [Plate 2](exports/plate-2.stl) | Seven sliders and hopper | 165 × 159 mm |
-| [Plate 3](exports/plate-3.stl) | Lid and drawer | 165 × 170 mm |
-
-### Slicer settings and fit
-
-- **Test-sliced presets** — Original Prusa MINI & MINI+ Input Shaper, 0.20mm SPEED @MINIIS 0.4 and Generic PLA @MINIIS. All seven layouts produced G-code locally. Select the profile matching your printer and filament. No G-code is distributed.
-- **Orientation** — Use the provided flat faces. The lid prints lettering down. Print each leg on its flat outer face with the rail upward. Print the drawer floor down. Check the short groove overhangs for sag before assembly. Start without supports or a brim. Preview the narrow slider rails and lid lettering. The widest part leaves 4 mm at each side when centered. A large brim can merge adjacent parts or exceed the bed.
-- **First fit check** — Print one [button](exports/button.stl), the [guide](exports/guide.stl) and [hopper](exports/hopper.stl) before committing to all seven sliders. Reuse those parts and print only the remaining quantities from [individual STLs](exports/). Each channel allows 0.4 mm per side and 0.5 mm vertically.
-- **Material limits** — Keep PLA prototypes away from high heat. See [Prusa’s PLA guide](https://help.prusa3d.com/article/pla_2062). Filament additives, layer grooves, nozzle residues, adhesives, moisture protection and cleaning have not been evaluated for medication contact.
+1. Select your printer, PLA and layer preset. Open the **3MF** with its object settings intact. Perimeter count, top and bottom layers, infill pattern and density are saved on the object. The global settings can still show their defaults. If using STL, enter the values in the table yourself.
+2. Keep the parts in the supplied orientation. The keys and doors print on their sides, so the flexure bends in the layer plane. The pin has a flat face for the bed. The hopper and lid print inverted, and the side walls print exterior down. Start without supports or brim. Check the skirt, bed margins, key gaps, hinge bores, first-layer flare and drawer grooves in preview. Do not scale a single mating part.
+3. One spool works for every plate. To reproduce the colors, finish a complete plate, let the sheet cool and remove the parts. Use **Filament → Unload filament** and **Load filament** on the [MINI+](https://help.prusa3d.com/article/lcd-menu-mini-mini_207531). Purge until the new color runs clean. Keep gold loaded for jobs 4 and 5. No mid-print swaps are needed.
+4. Keep the thin springs free of strings. The side walls have recessed inner panels and solid load paths around the ledges. The keybed has a full-width stiffening rib. Openings in the grip and feet save material while preserving the outer footprint. If a sample fails, inspect layer adhesion, orientation and clearances before increasing infill. See [Prusa's PLA guide](https://help.prusa3d.com/article/pla_2062) for material limits.
 
 ## Assembly
 
-Lay out the 13 printed parts, a flat work surface, a deburring tool and a PLA-compatible adhesive for the fixed frame. Dry-fit everything first. The removable lid and tray and all seven sliders must stay free.
+![Assembly order showing the feet and side panels, both crossbars, spring keys, hinged floors, drawer and lid](renders/assembly.gif)
 
-![Five animated assembly steps showing leg placement, seven sliders, the hopper, the tray and the lid](renders/assembly.gif)
+Work on a level surface. Dry-fit the entire mechanism before bonding. Use the [native assembly](cad/DoseClick-Assembly.sc) or [STEP](cad/DoseClick.step) to check orientation. The animation separates parts for visibility.
 
-1. **Stand the guide on its legs.** Face the row of openings toward you, ribs up, with the broad shelf behind. Stand the [left](exports/leg-left.stl) and [right](exports/leg-right.stl) legs 32 mm tall under the guide. Set the outer faces flush with its edges along the full 96 mm depth. Both rails face inward, with the tall stops toward the rear. Check for 165 mm between the flat inner faces at both ends before bonding.
-2. **Install the sliders.** Lower one into each channel with PUSH facing up at the front and the short stop behind the ribs. Pull each forward to the stop. Check that every opening is covered by a solid floor.
-3. **Seat the hopper.** Rest it on the eight rib tops, flush with the front, centered with 3.5 mm of guide showing at each side. Hold it in place and exercise each button. The rear stop must clear the back edge. Resolve binding before bonding.
-4. **Fit the tray.** With the raised grip toward you, slide the open ends of both side grooves onto the front rail tips. Hold the [drawer](exports/tray.stl) level and slightly raised until it touches both rear stops. Lower it into the detents. Look down each open pocket to verify the tray covers every outlet.
-5. **Fit the lid.** Seat its seven plugs with MON on the left and the text upright. The lid is reversible, so check orientation each time it goes back on.
+1. **Base.** Put the two 150 mm feet parallel with their centers 188 mm apart. The side walls stand on the inner solid strips with their flat outer faces outward. Leave 1 mm between each foot's inner edge and the inner face of its wall. Leave 10 mm of foot ahead of the wall and 6 mm behind. The inside spacing between the flat walls should be 165 mm at both ends. The long rails face inward.
+2. **Crossbars.** Seat the wide keybed on the front shoulders with the seven sockets up and the rib toward you. Set the square backstop on the rear shoulders. Both bars seat against the little vertical locating tabs. Check that both feet sit flat.
+3. **Keys.** Seat all seven rectangular roots in the shallow sockets. The curved caps face forward. The small fixed post under each pad limits overtravel. The narrow spring and latch nose sit behind it. Center each root in its socket.
+4. **Hinges.** Assemble the hopper off the frame. Thread the printed pin through alternating hinge ears and doors. The long flat leaves reach forward under the pockets. The short tails point down behind the pin when closed. Center the pin with both ends inside the outer ears. Check that each floor can fall freely on its own.
+5. **Hopper.** With all floors hanging down, lower the hopper onto the side walls. Align its outer edges flush with the outside faces. The hopper front sits 55 mm behind the front edge of each side wall. Check the latch engagement at every key. A floor should rest on its latch and open without rubbing the next one.
+6. **Bond fixed interfaces only.** Follow the adhesive instructions and cure time. Secure the feet, ledges, stationary crossbars, key roots and hopper seats. Keep adhesive away from springs, catches, pivot bores and slide rails. The side walls retain the pin. Leave the lid and tray removable.
+7. **Finish.** Slide the drawer onto its rails. Fit the lid with MON on the left when viewed from the keys. The lid can be reversed. Confirm the day order before every trial. Reset each floor empty.
 
-**After a successful dry fit**, remove the tray and lid. Bond the legs to the guide and the hopper to the rib tops only. Apply adhesive sparingly following its instructions and keep it out of the channels. Bonding the hopper traps the sliders and limits access for cleaning. Let the joints cure before testing, then reinstall the tray and lid.
+## Bench test and reset
 
-## Drawer removal and cleaning
+- **Reset empty only.** Hold the front key down. With the other hand, press its matching rear lever down until the floor is horizontal. Let the front key return **before** releasing the rear lever. Confirm the floor is supported. Keep fingers clear of hinge gaps.
+- **Release.** Put one inert test piece in each compartment. Seat the tray fully. Press the center of a key straight down just until the door drops. Release the key. Check the actual compartment and recovered piece. The key returns even when a piece remains trapped. Empty and reseat the tray before the next test.
+- **Check stability.** First test empty on a level, rigid, nonslip surface. Watch both feet as you gently press the middle key and each outer key. Repeat with unequal dummy loads and an empty device with the tray removed. Stop at any rocking, sliding, permanent flex or lifting. Never lean on the device or press sideways.
+- **Check capacity.** Run at least ten complete cycles, then try 7, 8, 9 and 10 inert replicas per day. Count every piece, including any bounced out or trapped by the floor. Record the shape, orientation and any neighboring release. Test over a catch mat.
 
-![Side section of the right guide showing a shallow ramp, lift, withdrawal past the end of the rail and reseating against the stop](renders/drawer.gif)
+### Remove the drawer
 
-The blue rails support the drawer 2 mm above the worktop. The design allows 0.5 mm of lateral clearance per side. Each rail has a 0.8 mm raised ramp that nests in a shallow recess in the groove roof. The drawer's weight seats it without a spring or a fragile PLA snap tab. The [section view](renders/rail.png) exaggerates the vertical scale.
+![Lift the drawer, pull it clear of the guides and slide it back under the frame](renders/drawer.gif)
 
-1. Keep the frame steady and hold the drawer level. Lift the drawer about **1.2 mm**, just enough to clear both ramps. Pull straight toward you while supporting its weight. After **60 mm** both grooves clear the rails. There is no retaining catch beyond this point.
-2. For bench cleanup, remove dummy pieces and brush debris out of the grooves. Wipe the detached tray with a damp cloth and dry it fully. Avoid high heat. This procedure does not sanitize printed surfaces.
-3. To reinstall, engage both grooves at once, slide back slightly raised until both rear stops meet, then lower. Confirm the drawer sits squarely without rocking and covers every outlet. Never force it or pull on one corner.
+Support the drawer with both hands. Lift it about 1.2 mm to clear the two shallow detents and pull straight out. The rails release after about 60 mm. Continue until the rear edge clears the front of the body. Brush out test debris, wipe the detached tray with a damp cloth and dry fully. Avoid heat. This is not a sanitation process. To reinstall, hold the drawer slightly raised until it contacts both rear stops, then lower it into the recesses.
 
-Before bonding, cycle the empty drawer at least ten times. It should slide equally on both sides, settle consistently and lift free without bending the legs. If it binds, inspect the groove roofs for drooping strands, check leg spacing and remove stray plastic. Preserve the raised ramps. If the drawer creeps out when seated, check that both recesses are clear and the frame is level.
+## CAD and checks
 
-## Bench test
+The [SolidCraft assembly](cad/DoseClick-Assembly.sc) contains 24 placements of 11 part designs. Each weekday is a revolute joint about the common pin. The backstop limits travel to 89°. The tray uses a planar joint with rotation locked. Drive local Y to 1.2 mm before driving X up to 120 mm, then reverse to reinstall. The lid slides up. The rigid CAD model fixes the key roots. It does not deform the keys or simulate latch contact during a joint drive.
 
-1. Start empty over a catch mat. Pull all sliders forward. Confirm that the seven floors are closed. Each pocket measures 15 × 38 mm with rounded corners and about 34 mm of usable height.
-2. Put a 6 mm dummy bead in each pocket, install the lid and check the tray is in position. Verify nothing drops before a press.
-3. Press one button to the stop. Check for exactly one bead in the tray, an empty matching pocket and six unchanged neighboring sliders. Empty and reseat the tray before the next press.
-4. Repeat through Sunday. Empty the mechanism before resetting the buttons. Run ten cycles and record misses, unintended releases and sticking by day. Then load 7, 8, 9 and 10 inert replicas per pocket in separate trials. Count everything recovered and inspect every pocket for trapped pieces. Repeat with mixed shapes in random orientations. Record incomplete drops or spillover as failures. Try partial strokes and gently bump the frame to expose failure modes.
+**Engineering assumptions.** A constant-curvature beam estimate using 3 GPa and a 30.5 mm free length gives about 4.8 N at release and 0.61% nominal outer strain at the travel stop. This simplified calculation omits friction, root stress concentrations, creep and layer variation. The click, durability, and required force are unmeasured. The static press line stays at least 8.2 mm inside a conservative foot contact boundary for a downward press within 10° of vertical anywhere on a pad. This assumes flat, firmly attached feet and does not cover a moving table, impacts, sliding or pulling on the drawer.
 
-| Symptom | Check |
-|---|---|
-| Button binds | Look for flared first layers, strings, adhesive or a warped guide. Remove the obstruction before applying more force. |
-| A bead stays behind | Inspect the gate at full travel for misalignment or bridging. Empty the device before resetting it. |
-| Pieces miss the tray | Check tray depth and lateral alignment. A missing or displaced tray does not block a press. |
-| A slider moves by itself | Stop testing and record the failure. The design needs a retention feature if friction is insufficient. |
+The [capacity check](scripts/check_capacity.py) verifies that ten cylindrical dummy discs (10 mm diameter, 5 mm thick) fit in each closed compartment in stacks of 4, 3 and 3. Each compartment has a 15 × 38 mm opening and roughly 34 mm of usable depth (19.3 mL). Mixed shapes can jam. Static fit does not establish delivery.
 
-## CAD and development
+### Reproduce the files
 
-Open [DoseClick-Assembly.sc](cad/DoseClick-Assembly.sc) in SolidCraft to exercise the joints. The [STEP assembly](cad/DoseClick.step) preserves seven component definitions and thirteen placements. Use the native file for motion constraints.
-
-| Component | Quantity | Assembly behavior |
-|---|---:|---|
-| Guide | 1 | Grounded reference |
-| Hopper and legs | 1 + 2 | Three rigid joints to the guide |
-| MON through SUN | 7 | Independent sliders, 0–42 mm along +Y |
-| Tray | 1 | Planar joint with rotation locked. Lift 1.2 mm along +Z and withdraw along −Y |
-| Lid | 1 | Lift up to 45 mm along +Z |
-
-The seven buttons share one definition. The two rail legs are mirror images. All nine moving joints were exercised in SolidCraft and reset to zero. For the **Tray** joint drive local Y to 1.2 first, then local X to 60 for removal (80 mm available). Reverse the sequence for insertion. The planar joint allows these two motions independently and does not enforce the sequence. Driving X alone through the seated detent would cause interference. The lid lift limit is illustrative.
-
-### Rebuild from source
-
-The [CadQuery script](scripts/build.py) defines the geometry. The native file adds assembly constraints to imported geometry. Rebuilding the STEP does not automatically update the SolidCraft joints. Preserve the old file until the new assembly has been checked.
-
-From the repository root with [uv](https://docs.astral.sh/uv/) and Python 3.12, run the following. The tested environment was macOS with Arial installed. Rendering needs an available graphics context.
+From the project root with Python 3.12, [uv](https://docs.astral.sh/uv/), PrusaSlicer and an available graphics context, run the following. Set `PRUSA_SLICER` to the executable path if it is outside PATH. The reference build uses macOS and Arial.
 
 ```sh
 uv venv --python 3.12
 uv pip sync requirements.txt
 .venv/bin/python scripts/build.py
-.venv/bin/python scripts/render.py
-.venv/bin/python scripts/check_assembly.py
+.venv/bin/python scripts/plates.py
+.venv/bin/python scripts/projects.py
+.venv/bin/python scripts/mechanics.py
 .venv/bin/python scripts/check_capacity.py
+.venv/bin/python scripts/render.py
 ```
 
-The build checks solid validity, mesh closure, static intersections, sampled button travel, drawer lift and withdrawal, detent and stop interference, outlet coverage, plate spacing and bed bounds. The native assembly check reads the saved joint definitions and closed positions. These checks cannot predict real print tolerances, friction or reliable release.
+The native assembly is maintained separately in SolidCraft. Reimport the STEP and reapply its joints after regenerating the geometry. Run `.venv/bin/python scripts/check_assembly.py` after exporting the native file. It checks the exact embedded STEP, including export metadata. A new STEP export changes the file hash even if the geometry is unchanged.
 
-### Contributing
-
-Please [report a test result](https://github.com/jchultarsky/doseclick/issues) with the revision, printer, nozzle, filament, slicer profile, dummy-piece dimensions and observed behavior. Include a picture of any interference. Priorities are a two-position button detent, a keyed lid and a tray interlock.
+[Report a test](https://github.com/jchultarsky/doseclick/issues) with your printer, filament, profile, revision and observed behavior. Photos of latch engagement, hinge clearance and first-layer problems are especially helpful.
 
 ## License
 
-Copyright © 2026 Julian Chultarsky. The original project code, CAD designs, printable models, documentation and illustrations are available under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Third-party tools and dependencies retain their respective licenses.
+Copyright © 2026 Julian Chultarsky. The original project code, CAD designs, printable models, documentation and illustrations are available under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Dependencies retain their respective licenses.
 
 SPDX license expression `MIT OR Apache-2.0`.

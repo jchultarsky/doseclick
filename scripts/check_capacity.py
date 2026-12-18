@@ -6,7 +6,7 @@ from math import pi
 
 # Discs touch their supporting surfaces but may not overlap any solid.
 solids=cq.importers.importStep(str(Path('cad/DoseClick.step'))).solids().vals()
-assert len(solids)==13
+assert len(solids)==24
 centers=[(x,y,6+5*k) for x in range(-69,70,23)
          for y,count in [(7,4),(19,3),(31,3)] for k in range(count)]
 assert len(centers)==70
