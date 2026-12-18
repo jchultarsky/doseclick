@@ -49,7 +49,7 @@ def place(key,x=0,y=0,tag=''):
     b,c=parts[key]
     obj=b.translate((x,y,0))
     items.append((key+tag,obj,c))
-    assembly.add(obj,name=key+tag,color=cq.Color(*[int(c[i:i+2],16)/255 for i in (0,2,4)]))
+    assembly.add(b,loc=cq.Location(cq.Vector(x,y,0)),name=key+tag,color=cq.Color(*[int(c[i:i+2],16)/255 for i in (0,2,4)]))
 for k in ['guide','hopper','lid','tray']:place(k)
 for x in [-80.0,80.0]:place('leg',x,tag=str(x))
 for x,d in zip(xs,days):place('button',x,tag=d)
@@ -77,7 +77,7 @@ opening=block(0,0,3,15,22,3,2)
 assert overlap(opening,gate)>opening.val().Volume()-.001
 assert overlap(opening,gate.translate((0,26,0)))<.001
 print('Assembly, travel and opening checks passed',flush=True)
-# Two prearranged plates. Each disconnected shell is a separate part.
+# Prearranged print plates. Each disconnected shell is a separate part.
 import numpy as np
 def plate(number,spec):
     meshes=[]
@@ -94,3 +94,7 @@ def plate(number,spec):
     print('Plate',number,combined.extents,len(meshes))
 plate(1,[('guide',7,5),('hopper',7,73),('lid',7,108),('leg',18,143),('leg',96,143)])
 plate(2,[('button',7+24*i,7) for i in range(7)]+[('tray',14,92)])
+plate('navy',[('guide',7,39),('leg',18,109),('leg',96,109)])
+plate('teal',[('hopper',7,74)])
+plate('ivory',[('tray',14,41),('lid',7,107)])
+plate('gold',[('button',7+24*i,52) for i in range(7)])
